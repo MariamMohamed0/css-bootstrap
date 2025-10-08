@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        section {
+            border: 1px solid black;
+            padding: 10px;
+            margin: 10px;
+            display: flex;
+            margin: 50px auto;
+            width: 90%;
+            height: 60%;
+            background-color: #424375;
+        }
+
+        .left {
+            width: 10%;
+            border: 4px solid #000;
+            padding-left: 40px;
+            padding-top: 10px;
+            border-radius: 20px;
+            background-color: #282a65;
+        }
+
+        .left button {
+            padding: 10px 16px;
+            border-radius: 10px;
+            background-color: nona;
+            border: 4px solid #3d3fb9;
+            margin-bottom: 10px;
+            transition: all 5s;
+        }
+
+        .left:hover {
+            background-color: #3d3fb9;
+        }
+
+        button:hover {
+            transform: rotate(-360deg);
+            background-color: #4d52de;
+            color: #fff;
+        }
+
+        .right {
+            margin-left: 150px;
+        }
+
+        video {
+            width: 800px;
+            height: 360px;
+            margin-top: 100px;
+            border: 5px solid #fff;
+            border-radius: 15px;
+            background-color: #000;
+            transition: all 3s;
+        }
+
+        video:hover {
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+
+<body>
+    <section class="c1">
+        <div class="left">
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 1</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 2</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 3</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 4</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 5</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 6</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 7</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 8</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 9</button>
+            <button onclick="changeVideo('../UP/universe.mp4')">Video 10</button>
+        </div>
+        <div class="right">
+            <video src='../UP/universe.mp4' id='video' controls />
+        </div>
+    </section>
+    <script>
+        var video = document.getElementById("video");
+
+        video.addEventListener("dblclick", function () {
+            if (video.requestFullscreen) {
+                video.requestFullscreen();
+            }
+        });
+        function changeVideo(src) {
+            video.src = src;
+            video.play();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        section {
+            background-color: #282a65;
+            border: 3px solid #424375;
+            width: 46%;
+            margin: auto;
+            padding: 40px;
+        }
+
+        #top {
+            border: 7px solid #fff;
+            padding: 20px;
+            min-height: 150px;
+            position: relative;
+            text-align: center;
+        }
+
+        #top.empty::after {
+            content: "Empty";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            opacity: 0.7;
+        }
+
+        img {
+            width: 100px;
+            height: 100px;
+            transition: all 3s;
+        }
+
+        img:hover {
+            transform: rotate(-360deg) scale(1.5);
+
+        }
+
+        #bottom {
+            border: 7px solid #fff;
+            padding: 60px;
+        }
+    </style>
+</head>
+
+<body>
+    <section>
+        <div id="top">
+            <img src="../UP/1.jpg" draggable="true" />
+            <img src="../UP/8.jpg" draggable="true" />
+            <img src="../UP/9.jpg" draggable="true" />
+            <img src="../UP/11.jpg" draggable="true" />
+            <img src="../UP/12.jpg" draggable="true" />
+            <img src="../UP/13.jpg" draggable="true" />
+        </div>
+        <div id="bottom">
+
+        </div>
+    </section>
+    <script>
+        var images = document.querySelectorAll('img');
+        var topp = document.querySelector('#top');
+        var bottom = document.querySelector('#bottom');
+        function checkEmpty() {
+            const hasImages = topp.querySelectorAll('img:not([style*="display: none"])').length > 0;
+            if (!hasImages) {
+                topp.classList.add('empty');
+            } else {
+                topp.classList.remove('empty');
+            }
+        }
+        images.forEach(image => {
+            image.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('myimg', e.target.outerHTML)
+            })
+
+            image.addEventListener('dragend', (e) => {
+                e.target.style.display = 'none'
+                checkEmpty();
+            })
+
+        })
+
+        bottom.addEventListener('drop', (e) => {
+            e.preventDefault();
+            bottom.innerHTML += e.dataTransfer.getData('myimg');
+        });
+
+
+        bottom.addEventListener('dragenter', (e) => {
+            e.preventDefault()
+        })
+
+        bottom.addEventListener('dragover', (e) => {
+            e.preventDefault()
+        })
+    </script>
+</body>
+
+</html>

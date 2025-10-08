@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        section {
+            width: 98%;
+            height: 80vh;
+            margin: 10px auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-areas:
+                "left nav nav nav nav"
+                "left img1 img1 img1 img1"
+                "left img2 img2 img2 img2"
+                "left img3 img3 img3 img3";
+        }
+
+        #left {
+            grid-area: left;
+        }
+
+        h1 {
+            font-size: 45px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        #left li {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        #left ul {
+            margin-bottom: 100px;
+        }
+
+        #left p {
+            font-size: 17px;
+        }
+
+        .im1 {
+            margin-top: 50px;
+        }
+
+        #nav {
+            grid-area: nav;
+        }
+
+        #img1 {
+            grid-area: img1;
+        }
+
+        #img2 {
+            grid-area: img2;
+        }
+
+        #img3 {
+            grid-area: img3;
+        }
+
+        img {
+            width: 290px;
+            height: 210px;
+        }
+
+        #left img {
+            width: 50px;
+            height: 50px;
+        }
+
+        #nav ul {
+            background-color: #282a65;
+            padding: 20px;
+        }
+
+        #nav ul li {
+            margin-left: 60px;
+            color: white;
+            display: inline-block;
+        }
+
+        .img {
+            display: inline-block;
+        }
+
+        .img div {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <section>
+        <div id="left">
+            <h1>INK</h1>
+            <ul>
+                <li>Portfile</li>
+                <li>About Us</li>
+                <li>Buy this Theme</li>
+            </ul>
+            <p>A Text Widget</p>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus pariatur laudantium earum.</p>
+            <p>Flickr</p>
+            <div class="im1">
+                <div>
+                    <img src="../UP/1.jpg">
+                    <img src="../UP/8.jpg">
+                    <img src="../UP/9.jpg">
+                </div>
+                <div>
+                    <img src="../UP/11.jpg">
+                    <img src="../UP/12.jpg">
+                    <img src="../UP/13.jpg">
+                </div>
+            </div>
+        </div>
+        <nav id="nav">
+            <ul>
+                <li>All</li>
+                <li>Illustration</li>
+                <li>Montion</li>
+                <li>Photograghy</li>
+                <li>Print</li>
+            </ul>
+        </nav>
+        <div id="img1" class="img">
+            <div id="i1"><img src="../UP/1.jpg"></div>
+            <div id="i2"><img src="../UP/8.jpg"></div>
+            <div id="i3"><img src="../UP/9.jpg"></div>
+            <div id="i4"><img src="../UP/11.jpg"></div>
+
+        </div>
+        <div id="img2" class="img">
+            <div id="i5"><img src="../UP/12.jpg"></div>
+            <div id="i6"><img src="../UP/13.jpg"></div>
+            <div id="i7"><img src="../UP/1.jpg"></div>
+            <div id="i8"><img src="../UP/8.jpg"></div>
+        </div>
+        <div id="img3" class="img">
+            <div id="i9"><img src="../UP/9.jpg"></div>
+            <div id="i10"><img src="../UP/11.jpg"></div>
+            <div id="i11"><img src="../UP/12.jpg"></div>
+            <div id="i12"><img src="../UP/13.jpg"></div>
+        </div>
+    </section>
+</body>
+
+</html>
